@@ -1,0 +1,41 @@
+az aks create --resource-group "rg name" --name "cluster name" --location eastus --tier free --nodepool-name systempool --node-count 1 --node-vm-size Standard_B2s --enable-managed-identity --generate-ssh-keys
+az aks get-credentials --resource-group "rg name" --name "cluster name"
+
+kubectl apply -f configmap.yaml
+kubectl apply -f mysql.yaml
+kubectl apply -f flask-app.yaml
+
+kubectl get pods
+kubectl get services
+
+kubectl delete deployment --all
+kubectl delete pod --all
+
+---------
+Use HELM
+my-flask-chart/
+├── Chart.yaml
+├── values.yaml
+├── templates/
+│   ├── configmap.yaml        # your init SQL script
+│   ├── mysql-deployment.yaml
+│   ├── mysql-service.yaml
+│   ├── flask-deployment.yaml
+│   └── flask-service.yaml
+
+winget install --id=Helm.Helm
+
+helm uninstall my-flask-app 
+
+---DOCKER------
+docker build -t timddocker/flask-docker-app:latest .
+docker push timddocker/flask-docker-app:latest
+
+docker-compose run --rm flask-app env
+
+docker-compose build
+
+compose ps 
+docker exec -it old-mysql-1 mysql -u my_user -p
+docker logs old-mysql-1
+docker kill old-mysql-1

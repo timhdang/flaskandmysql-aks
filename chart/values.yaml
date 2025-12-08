@@ -1,0 +1,24 @@
+
+flask:
+  image: timddocker/flask-docker-app:latest
+  replicas: 2
+  servicePort: 5000
+
+mysql:
+  image: mysql:8
+  rootPassword: rootsecret      # root password for MySQL
+  host: mysql
+  user: my_user                    # MySQL username
+  password: secret123           # MySQL user password
+  database: my_database
+  servicePort: 3306
+
+configmap:
+  initSql: |
+    CREATE DATABASE IF NOT EXISTS my_database;
+    USE my_database;
+    CREATE TABLE IF NOT EXISTS counter_db (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      value INT NOT NULL
+    );
+    INSERT INTO counter_db (value) VALUES (0);

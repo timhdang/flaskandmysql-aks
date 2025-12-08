@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Counter Clock</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        .clock { font-size: 2em; margin-bottom: 20px; }
+        .counter { font-size: 3em; margin-bottom: 20px; }
+        button { font-size: 2em; width: 60px; height: 60px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <div class="clock" id="clock"></div>
+    <div class="counter" id="counter">{{ counter }}</div>
+    <button onclick="updateCounter('/up')">+</button>
+    <button onclick="updateCounter('/down')">-</button>
+
+    <script>
+        // Live clock
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Update counter via API
+        function updateCounter(url) {
+            fetch(url, { method: 'POST' })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('counter').textContent = data.count;
+            });
+        }
+    </script>
+</body>
+</html>
